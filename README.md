@@ -1,21 +1,15 @@
-django-social-auth-linkedin
-===========================
+# Eventsin
 
-Linkedin integration for Django Admin Interface using django-social-auth 
+Eventsin is a Django project that recommends Meetup events by matching event topics to interests in a user profile.
 
-Installation
-------------
+*Historical Django project, 2015.*
 
-- $ virtualenv django-social-auth-linkedin
-- activate the virtual environment (Source/activate.bat (or)  source bin/activate) 
-- $ pip install -r requirements.txt (uncomment the MySQL-python if you are using mysql)
+## How recommendations work
 
-- Create a linkedin app in https://www.linkedin.com/secure/developer and update LINKEDIN_CONSUMER_KEY & LINKEDIN_CONSUMER_SECRET settings
+1. The project imports Meetup topics and fetches events for each topic.
+2. It matches those topics to the skills listed in a user's profile.
+3. It groups matching events into an email digest.
 
+The [management commands](eventsin/app/management/commands/) handle imports and notifications. The [data models](eventsin/app/models.py) describe how users, topics and events relate to each other.
 
-Configuration
-------------
-
-The new users can be given the super user permissions using
-
-SOCIAL_AUTH_CREATE_USERS_AS_SUPER_ADMIN = True
+The original Meetup and email integrations are included for reference.
